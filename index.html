@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e15">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Remote Fishing – Collegamento al PC</title>
+<link rel="icon" href="icon-192.png">
+<!--
+  Pagina ponte di Remote Fishing (statica, nessun server, nessun tracciamento).
+  Il QR mostrato da RemoteFishing.exe apre questa pagina con IP e token nella
+  parte dopo "#": il browser non la invia mai a chi ospita la pagina.
+  La pagina prova a raggiungere il PC sulla rete di casa: se ci riesce apre
+  Remote Fishing, altrimenti spiega come dare al browser il permesso Android
+  "Dispositivi nelle vicinanze" (senza il quale la richiesta non parte nemmeno).
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#080e15;color:#e8eef2;font:16px/1.5 system-ui,sans-serif;
+  padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+main{max-width:460px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 18px}
+header img{width:44px;height:44px;border-radius:10px}
+h1{font-size:20px;margin:0;letter-spacing:.02em}
+h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ffd100;margin:22px 0 8px}
+.card{background:rgba(9,17,22,.96);border:1px solid #ffffff1c;border-left:3px solid #66d9a1;border-radius:12px;padding:14px 16px}
+.card.warn{border-left-color:#ffb347}
+.state{display:flex;align-items:center;gap:12px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;background:#66d9a1;flex:none;animation:pulse 1.4s infinite}
+.warn .dot{background:#ffb347}
+@keyframes pulse{50%{opacity:.25}}
+.sub{color:#aab8c5;font-weight:400;font-size:14px;margin-top:2px}
+ol{margin:0;padding-left:22px}
+li{margin:6px 0}
+b{color:#fff}
+.path{display:inline-block;background:#ffffff12;border-radius:6px;padding:0 6px;color:#fff;font-weight:600}
+.btn{display:block;width:100%;margin:12px 0 0;padding:15px;border:0;border-radius:12px;font:inherit;font-weight:600;text-align:center;text-decoration:none;color:#fff;background:#126447}
+.btn.secondary{background:#1c2b36}
+.small{font-size:13px;color:#8fa0ad;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon-192.png" alt=""><h1>Remote Fishing</h1></header>
+
+  <div class="card" id="statusCard">
+    <div class="state"><span class="dot"></span><div><div id="title">Collegamento al PC…</div><div class="sub" id="detail"></div></div></div>
+  </div>
+
+  <section id="noData" hidden>
+    <h2>Link incompleto</h2>
+    <div class="card warn">Inquadra il codice QR mostrato da <b>RemoteFishing.exe</b> sul PC: contiene l'indirizzo del tuo PC.</div>
+  </section>
+
+  <section id="lnaDenied" hidden>
+    <h2>Accesso alla rete locale negato</h2>
+    <div class="card warn">
+      <ol>
+        <li>Tocca l'icona a sinistra dell'indirizzo, in alto (lucchetto o impostazioni del sito).</li>
+        <li>Apri <span class="path">Autorizzazioni</span> e imposta <span class="path">Rete locale</span> (o <span class="path">Dispositivi della rete locale</span>) su <b>Consenti</b>.</li>
+        <li>Ricarica questa pagina.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="blocked" hidden>
+    <h2>Consenti a <span class="browserName">questo browser</span> di raggiungere il PC</h2>
+    <div class="card">
+      Android blocca l'accesso alla rete di casa alle app che non hanno il permesso
+      <b>Dispositivi nelle vicinanze</b>. Per <b class="browserName">questo browser</b>:
+      <ol>
+        <li>Apri le <b>Impostazioni</b> del telefono.</li>
+        <li>Vai su <span class="path">App</span> → <span class="path browserName">questo browser</span> → <span class="path">Autorizzazioni</span>.</li>
+        <li>Apri <span class="path">Dispositivi nelle vicinanze</span> (su alcuni telefoni <span class="path">Rete locale</span>) e scegli <b>Consenti</b>.</li>
+        <li>Torna qui: <b>riprovo da solo</b> e apro Remote Fishing appena il PC risponde.</li>
+      </ol>
+    </div>
+    <h2>Se non basta</h2>
+    <div class="card">
+      <ol>
+        <li><b>RemoteFishing.exe</b> deve essere aperto sul PC.</li>
+        <li>Il telefono deve essere sul <b>Wi-Fi di casa</b>, lo stesso del PC (non con i dati mobili).</li>
+        <li id="edgeVpn" hidden>In Edge: menu <span class="path">⋯</span> → disattiva <b>Secure Network</b> (la VPN di Edge nasconde la rete di casa).</li>
+        <li>Disattiva eventuali VPN sul telefono.</li>
+      </ol>
+    </div>
+    <a class="btn secondary" id="openAnyway">Apri comunque Remote Fishing</a>
+    <p class="small">Il pulsante apre direttamente <span id="target"></span>. Se il permesso manca ancora vedrai l'errore del browser.</p>
+  </section>
+  <p class="small" id="guideLink" style="text-align:center;margin-top:28px"><a href="guida/" style="color:#66d9a1">Guida all'installazione e alla configurazione</a></p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.hash.slice(1));
+const ip = params.get('ip') || '';
+const token = params.get('t') || '';
+const httpPort = /^\d{2,5}$/.test(params.get('hp') || '') ? params.get('hp') : '8765';
+const httpsPort = /^\d{2,5}$/.test(params.get('sp') || '') ? params.get('sp') : '8766';
+const validIp = /^(10|127|169\.254|172\.(1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}(\.\d{1,3})?$/.test(ip) && ip.split('.').length === 4;
+const q = '?token=' + encodeURIComponent(token);
+const setupUrl = 'http://' + ip + ':' + httpPort + '/setup' + q;
+
+function browserName() {
+  const ua = navigator.userAgent;
+  if (/EdgA\//.test(ua) || /Edg\//.test(ua)) return 'Microsoft Edge';
+  if (/SamsungBrowser\//.test(ua)) return 'Samsung Internet';
+  if (/OPR\//.test(ua) || /Opera/.test(ua)) return 'Opera';
+  if (/Firefox\//.test(ua) || /FxiOS\//.test(ua)) return 'Firefox';
+  if (/YaBrowser\//.test(ua)) return 'Yandex Browser';
+  if (navigator.brave) return 'Brave';
+  if (/Chrome\//.test(ua)) return 'Chrome';
+  return 'questo browser';
+}
+
+function setState(title, detail, warn) {
+  $('title').textContent = title;
+  $('detail').textContent = detail || '';
+  $('statusCard').classList.toggle('warn', !!warn);
+}
+
+async function lnaState() {
+  // Restrizioni "Local Network Access" (Chrome 142+, Edge 143+). Dalle versioni
+  // piu' recenti il permesso per gli indirizzi privati si chiama "local-network"
+  // (prima "local-network-access"). Nei browser che non le hanno la query
+  // fallisce: li' basta navigare direttamente.
+  for (const name of ['local-network', 'local-network-access']) {
+    try { return (await navigator.permissions.query({ name })).state } catch (e) {}
+  }
+  return null;
+}
+
+async function probe(url) {
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 3500);
+  try {
+    // no-cors: basta che il PC risponda. targetAddressSpace evita il blocco
+    // "mixed content" (pagina https -> PC in http) e fa chiedere il permesso.
+    await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ac.signal, targetAddressSpace: 'local' });
+    return true;
+  } catch (e) { return false }
+  finally { clearTimeout(timer) }
+}
+
+function go() {
+  setState('PC trovato', 'Apro Remote Fishing…');
+  location.replace(setupUrl);
+}
+
+let attempts = 0, timer = null, running = false;
+async function attempt() {
+  clearTimeout(timer);
+  if (running) return;
+  if (document.visibilityState !== 'visible') { timer = setTimeout(attempt, 1000); return }
+  running = true;
+  try { await tryOnce() } finally { running = false }
+}
+async function tryOnce() {
+  attempts++;
+  const before = await lnaState();
+  if (before === 'prompt' && attempts === 1) {
+    setState('Collegamento al PC…', 'Se il browser chiede di accedere ai dispositivi della rete locale, tocca Consenti.');
+  }
+  const ok = await probe('http://' + ip + ':' + httpPort + '/ping' + q)
+          || await probe('https://' + ip + ':' + httpsPort + '/ping' + q);
+  if (ok) { go(); return }
+  const state = await lnaState();
+  $('lnaDenied').hidden = state !== 'denied';
+  $('blocked').hidden = state === 'denied';
+  if (state === 'denied') {
+    setState('Accesso alla rete locale negato', 'Consenti il permesso del sito e ricarica.', true);
+  } else {
+    setState('PC non raggiungibile', 'Riprovo ogni pochi secondi (tentativo ' + attempts + ').', true);
+  }
+  timer = setTimeout(attempt, 3000);
+}
+
+function start() {
+  for (const el of document.querySelectorAll('.browserName')) el.textContent = browserName();
+  $('edgeVpn').hidden = browserName() !== 'Microsoft Edge';
+  if (!validIp || token.length < 20) {
+    $('statusCard').hidden = true; $('noData').hidden = false; return;
+  }
+  $('openAnyway').href = setupUrl;
+  $('target').textContent = ip + ':' + httpPort;
+  lnaState().then(state => {
+    if (state === null) { go(); return }   // browser senza restrizioni di rete locale
+    attempt();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') attempt() });
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e15">
+<title>Remote Fishing – Guida</title>
+<link rel="icon" href="../icon-192.png">
+<!-- Generata da README.md: modificare quello e rigenerare. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e15;color:#dfe7ec;font:16px/1.6 system-ui,sans-serif;
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+header img{width:44px;height:44px;border-radius:10px}
+header h1{font-size:22px;margin:0}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ffd100;margin:34px 0 10px;
+  padding-top:18px;border-top:1px solid #ffffff14}
+h3{font-size:16px;color:#fff;margin:22px 0 6px}
+a{color:#66d9a1}
+b,strong{color:#fff}
+code{background:#ffffff14;border-radius:6px;padding:1px 6px;font-size:14px;color:#fff;word-break:break-all}
+blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #66d9a1;background:rgba(9,17,22,.96);border-radius:8px}
+ul,ol{padding-left:22px} li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #ffffff14;vertical-align:top}
+th{color:#ffd100;font-weight:600;white-space:nowrap}
+hr{border:0}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../icon-192.png" alt=""><h1>Remote Fishing</h1></header>
+
+<p>Pesca in <strong>World of Warcraft: Forever</strong> dal telefono: vedi il gioco, lanci e tiri
+la lenza con un pulsante, anche dal divano.</p>
+<ul>
+<li><strong>RemoteFishing.exe</strong> (PC Windows): trasmette al telefono la zona dello schermo
+  scelta nell'addon e preme i tasti tramite un controller Xbox virtuale.</li>
+<li><strong>Addon Remote Fishing</strong> (in gioco): nasconde l'interfaccia, mostra borse, loot,
+  timer e barra di lancio nell'area visibile sul telefono.</li>
+<li><strong>Telefono Android</strong>: pagina web (installabile come app) con il video e il
+  pulsante LANCIA / TIRA.</li>
+</ul>
+<hr />
+<h2>1. Cosa serve</h2>
+<ul>
+<li>PC con <strong>Windows 10 o 11</strong> e WoW: Forever.</li>
+<li>Telefono <strong>Android</strong> collegato allo <strong>stesso Wi-Fi</strong> del PC.</li>
+<li>Circa 10 minuti per la prima configurazione.</li>
+</ul>
+<h2>2. Installa sul PC</h2>
+<ol>
+<li>Scarica <strong><a href="../download/RemoteFishing.exe">RemoteFishing.exe</a></strong> e
+   <strong><a href="../download/RemoteFishing-Addon.zip">l'addon</a></strong>.</li>
+<li>Chiudi WoW. Estrai la cartella <code>RemoteFishing</code> dello zip dell'addon in
+   <code>World of Warcraft\_forever_\Interface\AddOns\</code>.</li>
+<li>
+<p>Avvia <strong>RemoteFishing.exe</strong> con doppio clic.</p>
+<ul>
+<li>"Windows ha protetto il PC": <em>Ulteriori informazioni</em> → <em>Esegui comunque</em>
+  (l'exe non è firmato digitalmente).</li>
+<li>Al primo avvio propone di installare il driver del controller virtuale
+  (<strong>ViGEmBus</strong>): premi Invio e conferma i permessi di amministratore.</li>
+<li>Se Windows chiede l'accesso alla rete: consenti <strong>solo le reti private</strong>.</li>
+</ul>
+</li>
+<li>
+<p>Lascia aperta la finestra nera: mostra il codice QR per il telefono.</p>
+</li>
+</ol>
+<h2>3. Configura WoW (una volta sola)</h2>
+<p>L'app preme due comandi del controller:</p>
+<table>
+<thead>
+<tr>
+<th>Pulsante sul telefono</th>
+<th>Cosa preme</th>
+<th>Cosa deve fare in WoW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LANCIA</strong></td>
+<td>tiene <strong>RT</strong> e preme <strong>X</strong></td>
+<td>lancia <strong>Pesca</strong></td>
+</tr>
+<tr>
+<td><strong>TIRA</strong></td>
+<td>preme <strong>X</strong></td>
+<td><strong>Interagisci</strong>: raccoglie il galleggiante</td>
+</tr>
+</tbody>
+</table>
+<h3>3.1 Attiva il gamepad</h3>
+<p><strong>Esc</strong> → <strong>Opzioni</strong> → <strong>Gameplay</strong> → <strong>Gamepad</strong> → attiva l'interfaccia gamepad
+(<em>Gamepad UI</em>). Il controller virtuale è un normale controller Xbox: WoW lo vede
+appena RemoteFishing.exe è aperto.</p>
+<h3>3.2 Metti Pesca su RT + X</h3>
+<p>Tenendo premuto <strong>RT</strong> le face button usano la barra "RT": lo slot <strong>RT + X</strong> deve
+contenere <strong>Pesca</strong>.</p>
+<ol>
+<li>Apri il libro degli incantesimi, scheda <strong>Professioni</strong>, e seleziona <strong>Pesca</strong>.</li>
+<li>Premi <strong>X</strong> (<em>Assegna alla barra delle azioni</em>).</li>
+<li>Tieni premuto <strong>RT</strong> e premi <strong>X</strong>: Pesca va in quello slot.</li>
+</ol>
+<p>Con mouse e tastiera puoi anche trascinare Pesca nello slot che la barra gamepad
+mostra come RT + X.</p>
+<h3>3.3 Interagisci con X (per tirare)</h3>
+<ul>
+<li><strong>X</strong> è già <em>Interagisci</em> nella configurazione predefinita del gamepad: non
+  assegnarci altro.</li>
+<li>Opzioni → <strong>Controlli</strong> → attiva <strong>Tasto Interagisci</strong> (<em>Enable Interact Key</em>)
+  se presente.</li>
+<li><strong>Nessun bersaglio selezionato</strong> mentre peschi: Interagisci va prima al
+  bersaglio (NPC) e solo dopo al galleggiante. Premi Esc per toglierlo.</li>
+<li>Se il galleggiante cade lontano e TIRA non lo prende, allarga la portata
+  scrivendo in chat: <code>/console SoftTargetInteractRange 30</code></li>
+</ul>
+<h3>3.4 Altre opzioni consigliate</h3>
+<ul>
+<li>Opzioni → Controlli → <strong>Bottino automatico</strong> (<em>Auto Loot</em>): <strong>indispensabile</strong>,
+  dal telefono non puoi cliccare la finestra del bottino.</li>
+<li>Opzioni → Grafica → modalità <strong>Schermo intero (in finestra)</strong> o finestra.</li>
+<li>Opzioni → Grafica → <strong>Max Background FPS</strong> almeno 30, per vedere bene il
+  galleggiante con WoW in secondo piano.</li>
+<li>Opzioni → Audio → <strong>Abilita audio in background</strong>, se vuoi sentire lo splash
+  sul telefono (pulsante Audio nell'app).</li>
+</ul>
+<h2>4. Configura l'addon</h2>
+<ol>
+<li>In gioco scrivi <code>/rf settings</code>: il rettangolo verde è l'area visibile sul
+   telefono.</li>
+<li>Scegli il formato del tuo telefono (es. <em>20:9 Verticale</em>). Se non sai quale,
+   lo indica l'app sul telefono (⚙ → Ritaglio).</li>
+<li>Trascina gli elementi dove ti servono: <strong>tienili sopra il quarto inferiore</strong>,
+   in verticale lì c'è il pulsante LANCIA/TIRA.</li>
+<li><strong>Salva</strong>. Se hai cambiato formato, accetta <em>Ricarica ora</em>: serve all'exe per
+   leggere il nuovo ritaglio.</li>
+<li>Scrivi <code>/rf</code> per attivare l'HUD da pesca (<code>/rf off</code> per tornare normale).</li>
+</ol>
+<h2>5. Collega il telefono</h2>
+<ol>
+<li>Inquadra il QR mostrato da RemoteFishing.exe.</li>
+<li>Se il browser chiede <strong>"accedere ai dispositivi della rete locale"</strong>: <em>Consenti</em>.</li>
+<li>Se la pagina dice che il PC non è raggiungibile, dai al browser il permesso
+   Android <strong>Dispositivi nelle vicinanze</strong>:
+   Impostazioni → App → <em>(il tuo browser)</em> → Autorizzazioni →
+   <strong>Dispositivi nelle vicinanze</strong> → <em>Consenti</em>. La pagina riprova da sola.</li>
+<li><strong>Connessione sicura (consigliata)</strong>: la pagina guida l'installazione del
+   certificato del PC. Confronta l'impronta SHA-256 con quella nella finestra
+   dell'exe prima di installarlo.</li>
+<li><strong>Installa l'app</strong>: ⚙ → App → <em>Installa come app</em>. Da quel momento apri
+   Remote Fishing dall'icona, a schermo intero, senza QR.</li>
+</ol>
+<h2>6. Pesca</h2>
+<ol>
+<li>Equipaggia la canna, mettiti davanti all'acqua.</li>
+<li>Premi <strong>LANCIA</strong> (turchese): parte la barra di lancio.</li>
+<li>Quando il galleggiante affonda premi <strong>TIRA</strong> (oro).</li>
+<li>Vibrazioni: breve = lancio, doppia = recupero, lunga = comando <strong>non</strong> inviato.</li>
+<li>Se lo stato si sfasa (lancio fallito in gioco): <strong>tieni premuto il pulsante</strong>
+   ~1 secondo per invertire LANCIA/TIRA senza inviare nulla.</li>
+</ol>
+<p>WoW può restare <strong>dietro ad altre finestre</strong> (non ridotto a icona).</p>
+<h2>7. Problemi comuni</h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Soluzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Il QR apre la pagina d'errore del browser</td>
+<td>Permesso <em>Dispositivi nelle vicinanze</em> al browser (punto 5.3), stesso Wi-Fi, nessuna VPN (in Edge: disattiva <em>Secure Network</em>)</td>
+</tr>
+<tr>
+<td>LANCIA non lancia</td>
+<td>Pesca non è su RT + X (3.2), oppure il gamepad non è attivo (3.1)</td>
+</tr>
+<tr>
+<td>TIRA non raccoglie</td>
+<td>Togli il bersaglio, allarga la portata (3.3), tira solo dopo l'affondata</td>
+</tr>
+<tr>
+<td>Lancia ma poi "TIRA" è sfasato</td>
+<td>Tieni premuto il pulsante per invertire lo stato</td>
+</tr>
+<tr>
+<td>Bande nere sul telefono</td>
+<td>⚙ → Ritaglio indica le proporzioni da impostare nell'addon</td>
+</tr>
+<tr>
+<td>"WoW è ridotto a icona"</td>
+<td>Ripristina la finestra: può stare dietro ad altre</td>
+</tr>
+<tr>
+<td>Con WoW in secondo piano i comandi non arrivano</td>
+<td>WoW potrebbe accettare il controller solo in primo piano: segnalalo</td>
+</tr>
+<tr>
+<td>Il pulsante dà vibrazione lunga</td>
+<td>"Controller virtuale non disponibile": riavvia l'exe e accetta l'installazione di ViGEmBus</td>
+</tr>
+</tbody>
+</table>
+<h2>Privacy e sicurezza</h2>
+<ul>
+<li>Tutto resta sulla rete di casa: nessun server esterno riceve video o comandi.</li>
+<li>La pagina aperta dal QR (questo sito) è statica: IP e token del PC stanno dopo
+  <code>#</code> nell'indirizzo, che il browser non invia mai a GitHub.</li>
+<li>Non condividere il QR né la cartella <code>%LOCALAPPDATA%\RemoteFishing</code>.</li>
+<li>Compatibilità con i termini di Blizzard non garantita: l'app preme un comando
+  per ogni tocco, non automatizza la pesca.</li>
+</ul>
+</main>
+</body>
+</html>
